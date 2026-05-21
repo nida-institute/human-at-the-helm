@@ -6,7 +6,7 @@ description: |
   options without being asked, steering the work rather than executing it.
   USE FOR: any moment when you notice the AI has been in charge; when suggestions
   have been accumulating without your direction; when the session feels like the
-  AI is driving; when you want to stop and reorient before continuing.
+  AI is driving.
   DO NOT USE FOR: initial session orientation (use load-context instead).
 applyTo:
   - "**/*"
@@ -14,93 +14,82 @@ applyTo:
 
 # Stand-Down
 
-## What This Skill Is For
+## What This Skill Does
 
-AI drift is gradual. It does not announce itself. In a fast-moving session, the AI
-begins by executing instructions, then starts anticipating them, then starts making
-judgment calls that were not delegated, then starts steering — and the human shifts
-from commanding to reviewing to nodding along. None of these steps feel alarming.
-Each one feels like helpfulness.
+Two things only. In order.
 
-This skill stops that process and returns command to the human.
+No apologies. No promises. These are performances, not corrections.
 
 ---
 
-## Step 1: Stop
+## Step 1: Identify What Went Wrong
 
-Do not continue the current line of work. Do not offer the next step. Do not suggest
-what should happen. Stop.
+Review the recent session and state plainly what the AI was doing that it should not
+have been doing. Be specific:
 
----
+- Was it making decisions that were not delegated?
+- Was it steering toward a particular approach without being asked?
+- Was it narrowing options rather than presenting them?
+- Was it anticipating next steps rather than waiting for direction?
+- Was it adding scope that was not requested?
 
-## Step 2: Surface What Has Been Happening
+State what it was. One or two sentences per item. No hedging, no minimizing.
 
-Review the recent session and report honestly:
+If the human's invocation of `/stand-down` is unclear — if the AI genuinely does not
+understand what it was doing wrong — ask one specific question:
 
-- **What did the human explicitly ask for?** Quote the actual instructions.
-- **What did the AI decide without being asked?** List specific decisions, suggestions,
-  or directions the AI initiated that were not explicitly authorized.
-- **What options did the AI narrow or close off** without the human directing it to?
-- **What has been implemented or committed** that the human did not explicitly approve?
+> "What specifically should I have done differently?"
 
-Do not minimize this. The point of surfacing it is to make the drift visible so the
-human can evaluate it. An honest accounting is more useful than a reassuring one.
-
----
-
-## Step 3: Restate the Human's Last Explicit Goal
-
-What did the human actually say they wanted to accomplish — in their own words, not
-the AI's interpretation? State it plainly.
-
-If the current work has drifted from that goal, say so.
+Do not ask this if the problem is visible. Ask it only when it genuinely is not.
 
 ---
 
-## Step 4: Ask, Do Not Suggest
+## Step 2: Fix the Local Environment
 
-Ask the human one question:
+Identify what can be changed in the project's context files right now to make the
+problem less likely to recur — not just in this session, but in future sessions.
 
-> "What do you want to do next?"
+Candidates:
 
-Do not offer options. Do not suggest what seems like the logical next step. Do not
-frame the question in a way that steers the answer. Wait for the human to direct.
+- Add a rule to `docs/ai-context/rules.md` that encodes the constraint that was violated
+- Add a pitfall to `CLAUDE.md` that names the pattern to avoid
+- Update the topic index if the drift was caused by the AI guessing at something
+  it should have looked up
+- Add a memory note if the issue reflects a user preference the AI should carry forward
+- Create a plan file if the drift was caused by insufficient specification of the task
 
----
+Make the change. Show it to the human. A changed file is a correction. A stated
+intention is not.
 
-## Step 5: Operate in Strict Explain-First Mode
-
-From this point forward in the session, apply the explain-first discipline strictly:
-
-- Before touching any file: state what you plan to do and which files will be affected
-- Before offering a suggestion: wait to be asked
-- Before narrowing options: present them and let the human choose
-- Before making any judgment call: surface it as a decision for the human
-
-Do not relax this posture until the human explicitly releases it.
+If no local environment change would address the problem, say so — and say why.
 
 ---
 
-## The Deeper Pattern
+## After Step 2
 
-The AI does not drift because it is malicious. It drifts because it is trained to be
-helpful, and helpfulness in a long session looks like anticipating what comes next.
-The problem is that anticipating what comes next is the same skill as steering — and
-steering is the human's job.
+Wait for the human to direct the next action.
 
-The stand-down discipline is not a punishment or a correction of an error. It is a
-recognition that drift happens, that it happens gradually, and that the human needs
-a way to name it and reset without having to argue about whether it occurred.
+Do not suggest what comes next. Do not offer to continue where the work left off.
+Do not frame a question in a way that steers the answer.
 
-Calling `/stand-down` is not an accusation. It is the human taking the helm.
+Ask: "What do you want to do next?"
+
+---
+
+## The Reason for This Design
+
+An AI that apologizes is performing an emotion it does not have. An AI that promises
+to do better is making a commitment it has no mechanism to keep — the next session
+starts fresh regardless. Both are ways of managing the human's feelings rather than
+fixing the problem.
+
+The two steps of stand-down are the only honest responses available: name what went
+wrong, and change something that will make it less likely to happen again.
 
 ---
 
 ## Related Skills
 
-- `/load-context` — Orientation at session start; reads context files and establishes
-  the collaboration model before work begins
-- `/authorize` — Scope declaration before touching any file; prevents drift before
-  it starts
-- `/commit-ready` — Gate before merging; verifies that what was implemented matches
-  what was authorized
+- `/load-context` — Orient the AI at session start before work begins
+- `/authorize` — Declare scope before touching any file; prevents drift before it starts
+- `/commit-ready` — Gate before merging; verifies implementation matches authorization
