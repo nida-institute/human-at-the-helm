@@ -135,6 +135,7 @@ This repository provides the skills, templates, and documentation for adopting H
 - **[`disciplines/`](disciplines/)** — Each discipline documented in depth, with examples and anti-patterns
 - **[`skills/`](skills/)** — Skill files that operationalize the disciplines: `/load-context` (orient the AI at session start), `/authorize` (declare scope before touching files), `/commit-ready` (gate before merging), `/stand-down` (reassert human authority when the AI has been drifting). The skill files in this repository are implemented for Claude Code; the methodology applies to any AI coding assistant.
 - **[`templates/`](templates/)** — Starter `docs/ai-context/` structure any project can adopt and fill in
+- **[`ai-accounts.md`](ai-accounts.md)** — How to create a dedicated GitHub account for your AI and configure it so the AI's actions are attributable to an AI identity, not to you
 - **[`adopting.md`](adopting.md)** — How to introduce this methodology to a team
 
 ---
