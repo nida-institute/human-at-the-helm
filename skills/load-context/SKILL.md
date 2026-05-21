@@ -49,6 +49,7 @@ If there are uncommitted changes, note them — they represent work already in p
 ### Step 2: Read CLAUDE.md
 
 Read `CLAUDE.md` at the repo root. It is the authoritative source for:
+
 - Build, test, and run commands
 - Architecture overview and key modules
 - Critical patterns and constraints
@@ -85,6 +86,7 @@ against current file state before acting on it.
 ### Step 6: Report Orientation Summary
 
 Tell the human:
+
 - Which repo and branch you are in
 - Key commands available (from CLAUDE.md)
 - Current git status in one line

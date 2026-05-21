@@ -25,10 +25,13 @@ Gate 7 (merge + cleanup) comes last.
 
 ## Gate 1: Issue & Documentation
 
+Verify a GitHub issue exists for this work:
+
+```bash
+gh issue view <N>
+```
+
 - [ ] A GitHub issue exists for this work
-  ```bash
-  gh issue view <N>
-  ```
 - [ ] For non-trivial work: a design document or plan exists and has been shared with the human
 - [ ] If the work required a plan (new feature, architectural change), confirm it was approved before implementation began
 
@@ -43,9 +46,11 @@ Gate 7 (merge + cleanup) comes last.
 - [ ] New tests have descriptive names
 
 For bug fixes:
+
 - [ ] A test reproducing the bug exists and is included in this commit
 
 For features:
+
 - [ ] Tests cover the new behavior, not just the happy path
 
 ---
@@ -63,7 +68,8 @@ npm test         # or: hatch run pytest / pytest / cargo test
 - [ ] Test count is at or above the previous baseline (no tests silently deleted)
 
 Record the result for the commit body:
-```
+
+```text
 Tests: N passed, M skipped (Z new tests added)
 ```
 
@@ -86,7 +92,8 @@ Tests: N passed, M skipped (Z new tests added)
 ## Gate 5: Commit Message
 
 **Subject line format:**
-```
+
+```text
 feat: description (#93)
 fix: description (#97)
 chore: description
@@ -94,7 +101,8 @@ docs: description
 ```
 
 **Body format:**
-```
+
+```text
 - Key change 1 (file:line or module)
 - Key change 2
 - Key change 3
@@ -105,6 +113,7 @@ Closes #XX
 ```
 
 Checklist:
+
 - [ ] Subject line under 72 characters
 - [ ] Issue number(s) in subject line where applicable
 - [ ] Key changes listed
@@ -135,10 +144,12 @@ If Actions fail: fix and push. Do not declare done with failing CI.
 - [ ] PR has been reviewed (or human has approved skipping review for this change)
 - [ ] Branch merged into main (or target branch)
 - [ ] Feature branch deleted after merge:
-  ```bash
-  git branch -d <branch-name>
-  git push origin --delete <branch-name>
-  ```
+
+```bash
+git branch -d <branch-name>
+git push origin --delete <branch-name>
+```
+
 - [ ] Issue closed (either automatically via `Closes #XX` or manually)
 
 ---
@@ -146,6 +157,7 @@ If Actions fail: fix and push. Do not declare done with failing CI.
 ## Blockers vs. Non-Blockers
 
 **Blockers** (do not merge until resolved):
+
 - Test failures
 - GitHub Actions failures
 - No GitHub issue
@@ -153,6 +165,7 @@ If Actions fail: fix and push. Do not declare done with failing CI.
 - Failing lint or type check
 
 **Non-blockers** (note and continue):
+
 - Design document not yet posted as issue comment
 - Skipped test count increased with explanation
 - Branch not yet deleted (can do after merge)

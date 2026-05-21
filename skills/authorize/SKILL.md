@@ -41,15 +41,18 @@ If no authorization exists: **stop**. Do not proceed. Say:
 State exactly:
 
 **What will change:**
+
 - File: `path/to/file.ts` — what specifically will be modified (function, behavior, lines)
 - File: `path/to/other.json` — what specifically will be modified
 
 **What will NOT change** (name things that might be tempting but are out of scope):
+
 - Any file not listed above
 - Any behavior not explicitly requested
 - Any "while I'm in here" cleanup or improvements
 
 **What the change will NOT do:**
+
 - Will not add features beyond what was asked
 - Will not refactor surrounding code
 - Will not fix adjacent issues noticed during implementation

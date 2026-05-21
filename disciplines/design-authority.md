@@ -21,12 +21,14 @@ documentation is the AI's own output, and the AI is the wrong source.
 ## What Has Design Authority
 
 **The human's explicit decisions:**
+
 - Documents the human wrote: design docs, architecture decisions, issue bodies,
   plans, specifications
 - Explicit agreement in conversation: "yes, do it that way," "that's the approach"
 - GitHub issues and pull request descriptions authored by the human
 
 **What does NOT have design authority:**
+
 - Comments written by the AI — even if they say "intentional" or "by design"
 - Docstrings written by the AI
 - Rationale the AI generated to justify its own choices

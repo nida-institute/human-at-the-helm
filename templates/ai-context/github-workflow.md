@@ -15,7 +15,8 @@
 ## Commits
 
 Subject line format:
-```
+
+```text
 feat: description (#N)
 fix: description (#N)
 chore: description

@@ -15,6 +15,7 @@ The risk is that the AI starts making the decisions that should belong to the hu
 ## The Division of Labor
 
 **The AI does:**
+
 - Draft issue bodies with evidence, counts, and specific examples
 - Create issues via `gh issue create`
 - Comment on existing issues with updated findings
@@ -23,6 +24,7 @@ The risk is that the AI starts making the decisions that should belong to the hu
 - Cross-reference related issues across repositories
 
 **The human does:**
+
 - Decide whether an upstream error is worth filing an issue
 - Decide whether a new engine capability warrants upgrading
 - Review and approve the design of any issue before it is filed

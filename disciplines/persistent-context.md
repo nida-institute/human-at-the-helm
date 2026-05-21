@@ -13,6 +13,7 @@ This is not a failure of the AI. It is a failure of infrastructure. The solution
 ## What Belongs in Context Files
 
 **The repository constitution** (`CLAUDE.md` or `.github/copilot-instructions.md`):
+
 - What the project is and what it is not
 - Architecture: layers, how they communicate, what belongs where
 - Things not to change without explicit instruction
@@ -20,14 +21,17 @@ This is not a failure of the AI. It is a failure of infrastructure. The solution
 - Build and test commands
 
 **The topic index** (`docs/ai-context/index.md`):
+
 - A map from every major concept to the authoritative file
 - The AI consults this before guessing where something lives
 
 **Rules** (`docs/ai-context/rules.md`):
+
 - Constraints that must hold across every session
 - Decisions already made that are not up for renegotiation
 
 **Overview** (`docs/ai-context/overview.md`):
+
 - Architecture and workflow in plain prose
 - Key design decisions and why they were made
 

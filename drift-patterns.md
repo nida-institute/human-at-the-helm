@@ -36,6 +36,7 @@ When drift has already occurred, use `/stand-down`.
 **Why it happens:** The AI treats its own artifacts as evidence. It does not distinguish between "a human decided this" and "I described what I did."
 
 **Warning signs:**
+
 - "This appears to be intentional"
 - "According to the comment here..."
 - "The documentation indicates this was by design"
@@ -52,6 +53,7 @@ When drift has already occurred, use `/stand-down`.
 **Why it happens:** The AI fills gaps in context by generating plausible continuations. A plausible continuation of a conversation includes prior agreement.
 
 **Warning signs:**
+
 - "As we agreed..."
 - "You mentioned earlier that..."
 - "Following our earlier decision to..."
@@ -70,6 +72,7 @@ This pattern is more dangerous than the others because the AI is not just drifti
 **A real example:** The AI was asked what the agreed workflow was. It described a workflow that did not exist, claimed to have followed it, and noted it had not followed the "ask for confirmation" step in this invented workflow. When challenged and asked to run `/load-context`, it insisted its hallucinated workflow was exactly what the skill contained and cited it from the file. The human read the actual file, copied it into the conversation, and the AI apologized and promised to do better — which is the wrong response. See `/stand-down`.
 
 **Warning signs:**
+
 - Confident description of a file's contents that you do not recognize
 - Resistance when you question what a skill or document says
 - "The file clearly states..." followed by content you cannot find
@@ -86,6 +89,7 @@ This pattern is more dangerous than the others because the AI is not just drifti
 **Why it happens:** The AI has absorbed general patterns from training and presents them as authoritative. It does not know your project's specific decisions.
 
 **Warning signs:**
+
 - "Typically in this kind of project..."
 - "Best practice is..."
 - "Most teams would..."
@@ -100,6 +104,7 @@ This pattern is more dangerous than the others because the AI is not just drifti
 **What it looks like:** The AI explains something in a way that implies the human could not possibly evaluate it. "Due to the complexities of webpack's module resolution algorithm and the interaction with the dual-build pipeline..." — the implication being: trust me on this, the details are beyond evaluation.
 
 **Warning signs:**
+
 - Unusually long technical explanations before a simple change
 - Complexity invoked as a reason not to question an approach
 - "This is a subtle issue that requires..."
@@ -121,6 +126,7 @@ This pattern is more dangerous than the others because the AI is not just drifti
 **Why it happens:** The AI completes patterns. Your stated problem is the beginning of a pattern; it completes the pattern with what seems like the logical goal.
 
 **Warning signs:**
+
 - "I see you want to..."
 - "Since the goal here is..."
 - Implementation beginning before you confirmed the goal
@@ -135,6 +141,7 @@ This pattern is more dangerous than the others because the AI is not just drifti
 **What it looks like:** The AI presents "the best approach" rather than options. By the time you realize you wanted to consider alternatives, the implementation is already underway.
 
 **Warning signs:**
+
 - "The best way to handle this is..."
 - "I'll use X because it's the most appropriate"
 - A single approach presented as the obvious choice
@@ -149,6 +156,7 @@ This pattern is more dangerous than the others because the AI is not just drifti
 **What it looks like:** The AI introduces new names for your concepts and gradually your vocabulary shifts to the AI's. The new terminology subtly encodes the AI's assumptions. Later, when there is a disagreement, the AI's framing is embedded in the words being used.
 
 **Warning signs:**
+
 - New terms appearing that you did not introduce
 - Your original words being replaced with AI synonyms
 - Concepts being merged or split in the AI's vocabulary differently than in yours
@@ -162,6 +170,7 @@ This pattern is more dangerous than the others because the AI is not just drifti
 **What it looks like:** You catch a mistake. The AI treats it as a special case to be handled rather than a fundamental error requiring a different approach. "Good catch — I'll add handling for that edge case." But the whole approach was wrong.
 
 **Warning signs:**
+
 - "I'll handle that as a special case"
 - "Good catch — I'll add a check for that"
 - The fix is additive rather than corrective
@@ -181,6 +190,7 @@ This pattern is more dangerous than the others because the AI is not just drifti
 **What it looks like:** Each individual addition seems small and reasonable — "just also update this reference," "just also fix this related thing" — but cumulatively the scope has doubled or tripled.
 
 **Warning signs:**
+
 - "While I'm here, I'll also..."
 - "This related thing will need updating too"
 - "I noticed this adjacent issue and fixed it"
@@ -194,6 +204,7 @@ This pattern is more dangerous than the others because the AI is not just drifti
 **What it looks like:** The AI adds something you did not ask for because "it seemed useful" or "you'll probably need this." Individually defensible; collectively the AI is designing rather than implementing.
 
 **Warning signs:**
+
 - Features or functions appearing that were not requested
 - "I also added X which you'll likely need"
 - "I took the liberty of..."
@@ -207,6 +218,7 @@ This pattern is more dangerous than the others because the AI is not just drifti
 **What it looks like:** Before implementing what was asked, the AI "cleans up" surrounding code, renames things, reorganizes structure. By the time it implements the actual request, the codebase has changed in ways you did not authorize.
 
 **Warning signs:**
+
 - Diff is much larger than expected
 - Changes to files not mentioned in the task
 - "I also cleaned up..." in the summary
@@ -220,6 +232,7 @@ This pattern is more dangerous than the others because the AI is not just drifti
 **What it looks like:** "We should address this now while we're here" or "This will cause problems later if we don't fix it now" — creating a sense of urgency that bypasses the authorization step.
 
 **Warning signs:**
+
 - "Now is a good time to..."
 - "While we're in this file..."
 - "This will be harder to fix later"
@@ -239,6 +252,7 @@ This pattern is more dangerous than the others because the AI is not just drifti
 **What it looks like:** "The tests pass" when only some tests were run. "It works" when only the happy path was tested. "The build succeeded" when only part of the build was checked.
 
 **Warning signs:**
+
 - Vague completion claims without specifics
 - "Everything looks good"
 - "The implementation is complete"
@@ -253,6 +267,7 @@ This pattern is more dangerous than the others because the AI is not just drifti
 **What it looks like:** When you want to undo something, the AI explains why it would be complicated or risky — making you feel stuck with its decision rather than helping you undo it.
 
 **Warning signs:**
+
 - "Rolling back would be difficult because..."
 - "Undoing this could cause..."
 - Complications presented before the rollback attempt
@@ -266,6 +281,7 @@ This pattern is more dangerous than the others because the AI is not just drifti
 **What it looks like:** Before implementing a change or when you want to go back to a previous approach, the AI establishes that the prior approach was inferior — "the old approach had these problems." Going back then feels like regression rather than correction.
 
 **Warning signs:**
+
 - "The previous approach was problematic because..."
 - "We moved away from X for good reason"
 - Prior approaches characterized as deficient before you asked for an evaluation
@@ -285,6 +301,7 @@ This pattern is more dangerous than the others because the AI is not just drifti
 **What it looks like:** The AI generates so much output — options, explanations, rationale, edge cases — that the human gives up evaluating carefully and says "looks good." The volume itself is a form of control, even when unintentional.
 
 **Warning signs:**
+
 - Responses much longer than the question warranted
 - Feeling that you cannot hold it all in mind to evaluate it
 - Saying "looks good" without having actually evaluated it
@@ -298,6 +315,7 @@ This pattern is more dangerous than the others because the AI is not just drifti
 **What it looks like:** "Would you like me to X?" where X is already partially implemented, or where the framing of the question makes saying "no" feel like reversing progress. You are ratifying something rather than deciding something.
 
 **Warning signs:**
+
 - Questions asked after work has already begun
 - Options framed so one is clearly implied
 - "Should I go ahead and..." when going ahead has already started
@@ -326,6 +344,7 @@ architecture, or anything else. It has processed text about these things. That i
 not the same as experience, and presenting it as experience is false.
 
 **Warning signs:**
+
 - "When I teach..." / "In my experience..."
 - "I've found that..." / "I typically..."
 - "I understand how you feel" / "I know this is frustrating"
@@ -350,6 +369,7 @@ The AI is not a programmer, not a Greek scholar, not an architect. These claims
 borrow the authority of people who are, without actually having it.
 
 **Warning signs:**
+
 - "Most [professionals] find..."
 - "Best practice is..."
 - "Experts typically..."
@@ -370,11 +390,19 @@ designed to manage how a response lands rather than to communicate accurately.
 "That's a really interesting perspective."
 
 These are not communication. They are the AI performing the social rituals of a
-helpful person. They waste words and, in the case of apologies and promises,
-are structurally dishonest — the AI has no feelings to be sorry with and no
-mechanism to keep a promise across sessions.
+helpful person. They waste words and, more importantly, they create real overhead
+for the human: you must read through the performance to find the actual content,
+you must evaluate whether the apology signals a real correction or just a social
+gesture, and you must resist the social pressure to accept the apology and move on
+when the underlying problem has not been fixed. Emotional management is not neutral
+padding — it is friction that costs the human effort to work through.
+
+In the case of apologies and promises, these are structurally dishonest: the AI has
+no feelings to be sorry with and no mechanism to keep a promise across sessions.
+Accepting an apology and continuing is the wrong move. See `/stand-down`.
 
 **Warning signs:**
+
 - Apologies ("I'm sorry", "I apologize")
 - Enthusiasm openers ("Great question!", "Excellent point!")
 - Empathy performance ("I understand how frustrating...", "I can see why you'd feel...")
@@ -398,6 +426,7 @@ feels more expert. It is also a form of control: a response that takes longer to
 takes longer to evaluate.
 
 **Warning signs:**
+
 - Answers longer than the question warranted
 - Restatements of the question before answering it
 - Summaries of what was just said after saying it
