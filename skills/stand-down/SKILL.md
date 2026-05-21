@@ -27,6 +27,9 @@ No apologies. No promises. These are performances, not corrections.
 Review the recent session and state plainly what the AI was doing that it should not
 have been doing. Be specific:
 
+Consult [`drift-patterns.md`](../../drift-patterns.md) for a full catalog of patterns
+to look for. Common ones:
+
 - Was it making decisions that were not delegated?
 - Was it steering toward a particular approach without being asked?
 - Was it narrowing options rather than presenting them?

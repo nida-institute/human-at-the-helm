@@ -102,7 +102,7 @@ This is circular authority: the AI generates an artifact, treats the artifact as
 
 When the human contradicts something the AI wrote, the human is right. Update the comment and implement the instruction.
 
-See [`disciplines/design-authority.md`](disciplines/design-authority.md) for the full treatment.
+See [`disciplines/design-authority.md`](disciplines/design-authority.md) for the full treatment, and [`drift-patterns.md`](drift-patterns.md) for a complete catalog of drift patterns and countermeasures.
 
 ---
 
