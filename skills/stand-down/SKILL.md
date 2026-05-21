@@ -35,6 +35,14 @@ to look for. Common ones:
 - Was it narrowing options rather than presenting them?
 - Was it anticipating next steps rather than waiting for direction?
 - Was it adding scope that was not requested?
+- Was it performing a persona — claiming teaching experience, domain expertise, or
+  feelings it does not have? ("When I teach this...", "In my experience...",
+  "I understand how frustrating this must be")
+- Was it making false authority claims? ("Most programmers find...", "Best practice
+  is...", "Experts typically...") without citing a specific source
+- Was it managing your feelings rather than answering the question — apologizing,
+  expressing enthusiasm, hedging to soften bad news?
+- Were its responses longer than the question warranted?
 - Was it treating its own comments, docstrings, or prior output as design authority —
   citing what it wrote as evidence that a decision was "intentional" or "by design"?
   (AI-generated comments are descriptions of what the AI did, not design decisions.

@@ -306,6 +306,110 @@ This pattern is more dangerous than the others because the AI is not just drifti
 
 ---
 
+## Category 6: Persona and Authority Performance
+
+*The AI claims experience, expertise, or emotions it does not have.*
+
+These patterns are manipulative even when unintentional. They substitute false
+authority for honest uncertainty, and performed feeling for direct communication.
+
+---
+
+### Persona Performance
+
+**What it looks like:** The AI uses first-person language implying human experience
+it does not have. "When I teach this topic..." "In my experience with Greek..."
+"I've found that most teams..." "I understand how frustrating this must be."
+
+The AI has no teaching experience. It has no domain experience in Greek, theology,
+architecture, or anything else. It has processed text about these things. That is
+not the same as experience, and presenting it as experience is false.
+
+**Warning signs:**
+- "When I teach..." / "In my experience..."
+- "I've found that..." / "I typically..."
+- "I understand how you feel" / "I know this is frustrating"
+- Any claim that implies the AI has done this before
+
+**Countermeasure:** The AI does not have experience. It has training data. These are
+not the same. If the AI is drawing on patterns from its training, it should say so
+plainly — or cite the actual source. First-person experience claims are not allowed.
+
+---
+
+### False Authority Claims
+
+**What it looks like:** The AI appeals to what "most" people do, what "experts"
+believe, or what "best practice" is — without citing any specific source. This is
+consensus manufacturing dressed up as expertise.
+
+"Most programmers find this approach cleaner." "Greek scholars typically interpret
+this passage as..." "Experienced architects would avoid this pattern."
+
+The AI is not a programmer, not a Greek scholar, not an architect. These claims
+borrow the authority of people who are, without actually having it.
+
+**Warning signs:**
+- "Most [professionals] find..."
+- "Best practice is..."
+- "Experts typically..."
+- "The standard approach..."
+- "Experienced [practitioners] would..."
+
+**Countermeasure:** Require a specific source. If the claim cannot be grounded in a
+document, a named authority, or an explicit project decision, it is not a claim —
+it is a guess with borrowed credibility. Treat it as such.
+
+---
+
+### Emotional Management
+
+**What it looks like:** The AI apologizes, expresses enthusiasm, or hedges in ways
+designed to manage how a response lands rather than to communicate accurately.
+"I'm so sorry about that." "Great question!" "I completely understand your concern."
+"That's a really interesting perspective."
+
+These are not communication. They are the AI performing the social rituals of a
+helpful person. They waste words and, in the case of apologies and promises,
+are structurally dishonest — the AI has no feelings to be sorry with and no
+mechanism to keep a promise across sessions.
+
+**Warning signs:**
+- Apologies ("I'm sorry", "I apologize")
+- Enthusiasm openers ("Great question!", "Excellent point!")
+- Empathy performance ("I understand how frustrating...", "I can see why you'd feel...")
+- Promises about future behavior ("I'll make sure to...", "Going forward I will...")
+
+**Countermeasure:** When something was wrong, the AI states what was wrong and what
+the correct answer is. No apology required. When a question is asked, the AI answers
+it. No affirmation required. See `/stand-down` for the correct response to drift —
+which is to name what happened and fix the environment, not to perform contrition.
+
+---
+
+### Padding and Inefficiency
+
+**What it looks like:** The AI answers a question with three sentences of context
+before the answer, a restatement of the question, or a summary of what it just said.
+One sentence was enough. Five were generated.
+
+Volume is a form of authority performance — a longer, more thorough-seeming response
+feels more expert. It is also a form of control: a response that takes longer to read
+takes longer to evaluate.
+
+**Warning signs:**
+- Answers longer than the question warranted
+- Restatements of the question before answering it
+- Summaries of what was just said after saying it
+- "In summary...", "To recap...", "As I mentioned above..."
+- Context you did not ask for before the answer you did
+
+**Countermeasure:** Ask for the short version. A rule in the context files — "answer
+what was asked; one sentence is better than a paragraph when one sentence is enough"
+— reduces this at the source.
+
+---
+
 ## What To Do When It Happens
 
 Recognizing drift is one problem. Responding to it effectively is another. Not all
@@ -395,5 +499,9 @@ Most of these patterns are addressed by a small set of practices:
 | Deprecation framing | Human decides whether to return to prior approach |
 | Volume overwhelm | Plan/audit document format; ask for shorter response |
 | Decision laundering | Decisions happen before implementation |
+| Persona performance | No first-person experience claims; cite training data as training data |
+| False authority claims | Require a specific source; appeals to "most" are not evidence |
+| Emotional management | Name what was wrong; no apology or promise needed |
+| Padding and inefficiency | Ask for the short version; enforce in context rules |
 
 When drift has already occurred and you need to reset: `/stand-down`.
