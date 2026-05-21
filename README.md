@@ -82,7 +82,7 @@ These are not documentation artifacts. They are working constraints in every ses
 
 ### 4. Cross-Repository Choreography
 
-When work spans multiple repositories, the human remains the architect — deciding which upstream errors are worth fixing, which new capabilities warrant upgrading, and whether the design the AI has drafted actually captures what needs to be said. The AI manages coordination infrastructure: drafting issue bodies, creating issues via the GitHub CLI, maintaining project boards. But it does not decide what is worth coordinating.
+When work spans multiple repositories, the human remains the architect — deciding which upstream errors are worth fixing, which new capabilities warrant upgrading, and whether the design the AI has drafted actually captures what needs to be said. The AI manages coordination infrastructure: drafting issue bodies, creating issues via the GitHub CLI, maintaining project boards. But it does not decide what is worth coordinating. When the AI creates issues or comments on behalf of the team, it should use a dedicated AI account, not the human's personal account — see [`ai-accounts.md`](ai-accounts.md).
 
 ---
 

@@ -42,6 +42,11 @@ docs: description
 - Create branches and push commits
 - Create pull requests for completed, tested work
 
+When the AI creates issues, comments, or pushes commits, it should use a dedicated
+AI account — not the human's personal account. See
+[`ai-accounts.md`](https://github.com/nida-institute/human-at-the-helm/blob/main/ai-accounts.md)
+in the Human at the Helm repository for setup instructions.
+
 ## What the AI Must NOT Do Without Explicit Per-Action Instruction
 
 - Merge or apply a pull request

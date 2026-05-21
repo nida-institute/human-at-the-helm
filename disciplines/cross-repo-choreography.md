@@ -33,6 +33,11 @@ The risk is that the AI starts making the decisions that should belong to the hu
 
 The line is: the AI is the correspondent; the human is the architect.
 
+When the AI takes actions on GitHub — creating issues, commenting on PRs, pushing
+branches — it should do so under a dedicated AI account, not the human's personal
+account. Actions taken under the human's name cannot be distinguished from the human's
+own decisions. See [`ai-accounts.md`](../ai-accounts.md).
+
 ## Why This Matters for Communities
 
 Cross-repository work is not just a coordination problem. It is a community problem. When the AI files an issue on an upstream repository, it is initiating a conversation with other people — people who will read the issue, respond to it, and potentially make changes to their work based on it. The human is responsible for that conversation. The AI's draft must reflect what the human actually wants to say, not a plausible version of it.
