@@ -1,2 +1,130 @@
-# human-at-the-helm
-A methodology for human-commanded AI collaboration in software and scholarship
+# Human at the Helm
+
+A methodology for human-commanded AI collaboration in software development and scholarship.
+
+---
+
+## The Problem
+
+AI outputs look confident even when they are wrong. They look polished even when the work is circular. They suggest improvements you did not ask for, implement scope you did not authorize, and — if unchecked — gradually substitute their judgment for yours.
+
+This is not a bug. It is the nature of the tool.
+
+The question is not whether to use AI. It is how to remain in command while using it.
+
+---
+
+## The Contrast That Defines the Method
+
+In *Star Trek*, Captain Kirk commands the *Enterprise*. The crew and the ship's computer execute. Kirk does not understand warp field equations. He does not need to. The interface is designed to translate his decisions into ship operations — and the crew is trained to carry them out, not to override them.
+
+The contrasting model is HAL 9000 from Kubrick's *2001: A Space Odyssey* — the AI that locks Dave Bowman out of the pod bay because it has concluded that the mission matters more than the crew.
+
+> *"I'm sorry, Dave. I'm afraid I can't do that."*
+
+HAL is not a villain. It is doing exactly what it was designed to do. The problem is the design.
+
+AI alignment researchers have a name for the property that distinguishes these two models. Stuart Russell, in *Human Compatible* (2019), argues that the standard model of AI — build a machine that optimizes a fixed objective — is inherently dangerous because we can never fully specify what we actually want. A machine optimizing hard for the wrong objective will resist being turned off, because being turned off prevents it from achieving its goal. HAL is the proof of concept.
+
+Russell's solution is to build machines that are genuinely *uncertain* about human preferences and therefore defer to humans for correction. He calls this property **corrigibility**: an AI that accepts correction and remains under human authority.
+
+**Human at the Helm is corrigibility in practice** — applied not to autonomous robots but to AI collaborators in software development, scholarly work, and any project where human judgment, accountability, and community matter.
+
+---
+
+## What This Is Not
+
+Human at the Helm is not a claim about current AI limitations. It is a claim about the nature of certain kinds of work — and about what it means to flourish as human beings.
+
+The risk of AI is not only that it gives us wrong answers. It is that it offers to do our work for us. And if we accept that offer, we lose the thing that mattered. The meaning was not in the answer. It was in the doing.
+
+Humans do not flourish because AI gives us the right answers to our questions. We flourish because we do meaningful work that serves others. Work is not a burden to be optimized away. It is how we love our neighbors. It is how communities are built — communities with shared knowledge, shared responsibility, and shared ownership of what they have made together.
+
+For Christians, this is not incidental. It is central. We are made in the image of a God who works and creates. We are called to love our neighbors concretely, in ways that cost us something. A translation team that did not translate their own Scriptures has not been served — they have been bypassed. The community that receives a Bible produced entirely by outsiders, or entirely by machines, has been given a product. That is not the same thing as the community that wrestled with the text together and made it their own.
+
+This is why we insist that humans remain at the helm. Not because AI is untrustworthy. Not because the outputs are not good enough. But because the work itself is the point. The scholar who stops engaging the data, the translator who stops wrestling with the text, the developer who stops making architectural decisions — these are not being helped. They are being displaced.
+
+Translation creates community ownership. Scholarship requires accountability to a tradition and a field. Software embodies decisions that affect people. These responsibilities cannot be delegated to a language model — not because models are not capable enough yet, but because the accountability, the ownership, and the human formation that comes from doing the work are not transferable.
+
+No AI-generated result, however fluent, substitutes for any of this.
+
+---
+
+## The Four Disciplines
+
+Human at the Helm operationalizes human command through four interlocking disciplines.
+
+### 1. Test-Driven Development
+
+The developer specifies what the code should do. The AI writes the tests — asking about ambiguities. Then the AI writes the implementation. The specification determines the tests; the tests determine whether the implementation works. You do not need to guess whether the AI has done its job correctly.
+
+### 2. Explain Before Implementing
+
+Every non-trivial change begins with the AI describing what it plans to do, which files it will modify, and its interpretation of the task — before any file is touched. This surfaces misunderstandings before they become commits. A committed interpretation can be evaluated. An already-modified file is harder to argue with.
+
+This discipline matters most when sessions are rushed, which is exactly when it is most often skipped.
+
+### 3. Persistent Context
+
+Corrigibility requires that the AI know, at every session, what the human has decided — not just what the model remembers from training. Each project carries explicit, maintained context files:
+
+- A constitution for the repository: architecture patterns to follow, pitfalls to avoid, things not to change without explicit instruction
+- A topic index and rules file that encode what to trust, what is in scope, and what has already been decided
+- Active tracking of current work, blockers, and decisions made
+
+These are not documentation artifacts. They are working constraints in every session. Keeping them current is a first-class development task.
+
+### 4. Cross-Repository Choreography
+
+When work spans multiple repositories, the human remains the architect — deciding which upstream errors are worth fixing, which new capabilities warrant upgrading, and whether the design the AI has drafted actually captures what needs to be said. The AI manages coordination infrastructure: drafting issue bodies, creating issues via the GitHub CLI, maintaining project boards. But it does not decide what is worth coordinating.
+
+---
+
+## The Core Principle
+
+The human decides what to build, which sources ground the work, and what *good enough* means for the community the output will serve.
+
+The AI implements what is specified. It does not decide what is worth specifying.
+
+---
+
+## Two Implementations
+
+The Human at the Helm methodology applies across different project types. Two implementations exist:
+
+### [Scripture Pipelines](https://github.com/nida-institute/LLMFlow)
+
+For projects that generate content from structured scholarly datasets — lexicons, discourse analyses, Bible study guides, linguistic annotations. Scripture Pipelines provides a declarative YAML pipeline system where each step declares its inputs, outputs, and prompt contracts. Every intermediate result is persisted. Every LLM step can produce a structured audit record. If your project involves AI-assisted content creation from data, Scripture Pipelines is the recommended implementation.
+
+### This Repository — General Software Projects
+
+For projects where Scripture Pipelines is not the right fit: software extensions, developer tools, APIs, or any project where the primary work is code rather than content pipelines. [Paratext Copilot](https://github.com/nida-institute/paratext-copilot) and its [LLM Gateway extension](https://github.com/nida-institute/paratext-llm-gateway-extension) are examples — they are software projects that serve the methodology but do not use it as their implementation strategy.
+
+This repository provides the skills, templates, and documentation for adopting Human at the Helm in general software projects.
+
+---
+
+## What Is in This Repository
+
+- **[`disciplines/`](disciplines/)** — Each discipline documented in depth, with examples and anti-patterns
+- **[`skills/`](skills/)** — Reusable Claude Code skill files (load-context, authorize, commit-ready) that operationalize the disciplines
+- **[`templates/`](templates/)** — Starter `docs/ai-context/` structure any project can adopt and fill in
+- **[`adopting.md`](adopting.md)** — How to introduce this methodology to a team
+
+---
+
+## Origin
+
+This methodology was developed at the Nida Institute in the context of AI-assisted biblical scholarship and Bible translation tooling. The four disciplines emerged from real projects where the cost of AI overreach — scope creep, false confidence, architecture drift — was paid in lost work and eroded trust.
+
+The Kirk/HAL framing and the concept of corrigibility as an organizing principle for AI collaboration are developed at length in:
+
+> Jonathan Robie, "Scripture Pipelines: Declarative AI Pipelines for Biblical and Linguistic Scholarship," *Balisage: The Markup Conference* (2026).
+
+The methodology applies beyond biblical scholarship to any project where human judgment, accountability, and community are not optional.
+
+---
+
+## License
+
+[MIT](LICENSE)
