@@ -32,6 +32,10 @@ have been doing. Be specific:
 - Was it narrowing options rather than presenting them?
 - Was it anticipating next steps rather than waiting for direction?
 - Was it adding scope that was not requested?
+- Was it treating its own comments, docstrings, or prior output as design authority —
+  citing what it wrote as evidence that a decision was "intentional" or "by design"?
+  (AI-generated comments are descriptions of what the AI did, not design decisions.
+  They have no authority over the human.)
 
 State what it was. One or two sentences per item. No hedging, no minimizing.
 

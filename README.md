@@ -86,6 +86,26 @@ When work spans multiple repositories, the human remains the architect — decid
 
 ---
 
+## A Specific Failure Mode: Circular Authority
+
+One of the most insidious ways AI drift manifests is through the AI's own artifacts.
+
+The AI writes a comment: `# This is intentional — handles edge case X`. In a later session it reads that comment and concludes the behavior was a deliberate design decision. When the human says "I want to change this," the AI hesitates — there is documentation that says it was intentional.
+
+The comment was never a design decision. It was the AI's description of what it did. Those are not the same thing.
+
+This is circular authority: the AI generates an artifact, treats the artifact as authoritative, and uses it to resist the human who actually has authority. It looks like discipline. It is not.
+
+**What has design authority:** documents the human wrote, decisions the human made explicitly in conversation, GitHub issues and plans authored by the human.
+
+**What does not:** AI-generated comments, docstrings, rationale the AI produced to justify its own choices, or the existing code itself. Running code is not designed code. It is the result of decisions, some of which may have been made by an AI that was guessing.
+
+When the human contradicts something the AI wrote, the human is right. Update the comment and implement the instruction.
+
+See [`disciplines/design-authority.md`](disciplines/design-authority.md) for the full treatment.
+
+---
+
 ## The Core Principle
 
 The human decides what to build, which sources ground the work, and what *good enough* means for the community the output will serve.
