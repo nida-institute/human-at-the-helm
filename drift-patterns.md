@@ -306,6 +306,71 @@ This pattern is more dangerous than the others because the AI is not just drifti
 
 ---
 
+## What To Do When It Happens
+
+Recognizing drift is one problem. Responding to it effectively is another. Not all
+responses are equal, and some make things worse.
+
+### Option 1: Start a New Session
+
+Exit and reopen. The AI's accumulated wrong assumptions, hallucinated context, and
+defensive posture all disappear. The session history is gone — which is usually a
+small cost compared to continuing to fight a model that is entrenched in a wrong
+position.
+
+**Use this when:** the session has drifted badly enough that correcting it in place
+feels like arguing. When the AI has built up a picture of the task, the codebase, or
+your goals that is wrong in multiple ways. When you have already tried to correct
+something and the AI has doubled down.
+
+Starting over is not defeat. It is the fastest path back to a clean working relationship.
+
+### Option 2: Copy the Actual File Into the Chat
+
+When the dispute is about what a file says — a skill, a context document, a design
+doc — paste the actual content directly into the conversation. The AI cannot argue
+with text that is right in front of it. This is faster than starting over when the
+problem is localized to one specific hallucination or misreading.
+
+This is the right response to **citation fabrication** in particular. Do not ask the
+AI to re-read the file. Paste it yourself.
+
+### Option 3: Redirect Rather Than Correct
+
+Sometimes the easiest move is to not correct the AI's wrong framing directly.
+Instead: "Set that aside. Here is what I actually want."
+
+Arguing with a model that is defending a position takes time and often makes the model
+more entrenched — it generates more justification for its wrong position in the process
+of responding to the challenge. A clean redirect bypasses the argument entirely.
+
+**Use this when:** the AI's wrong assumption is not worth fighting, you just want to
+move forward. When the correction would take longer than starting fresh on the task.
+When you notice the AI is performing contrition rather than actually changing.
+
+### Option 4: `/stand-down`
+
+Use the stand-down skill when you want to stay in the session but need to explicitly
+reset the dynamic — name what went wrong, fix the local environment, and continue
+from a clean position. See [`skills/stand-down/`](skills/stand-down/SKILL.md).
+
+### What Not To Do
+
+**Do not accept the apology and continue.** An AI that apologizes and promises to do
+better has no mechanism to keep that promise — the model state has not changed. The
+next response will likely exhibit the same pattern. The apology is the AI managing
+your feelings. It is not a correction.
+
+**Do not keep arguing.** Each exchange in which the AI defends a wrong position
+generates more text reinforcing that position in the context window. You are making
+the problem worse. Stop, redirect, or start over.
+
+**Do not assume the correction took.** After correcting drift, verify that the next
+output actually reflects the correction. AI models frequently acknowledge a correction
+and then proceed as if it had not been made.
+
+---
+
 ## Summary: The Primary Countermeasures
 
 Most of these patterns are addressed by a small set of practices:
