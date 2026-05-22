@@ -130,6 +130,18 @@ This repository provides the skills, templates, and documentation for adopting H
 
 ---
 
+## Getting Started
+
+To adopt this methodology on a project:
+
+1. Copy [`templates/CLAUDE.md`](templates/CLAUDE.md) to your repository root and fill it in — this is the AI's constitution for your project
+2. Copy [`templates/ai-context/`](templates/ai-context/) to `docs/ai-context/` in your project and fill in the four files
+3. Copy the [`skills/`](skills/) directories to `.claude/skills/` in your project (or `~/.claude/skills/` to make them available globally)
+
+See [`adopting.md`](adopting.md) for a fuller walkthrough, including how to introduce the methodology to a team.
+
+---
+
 ## What Is in This Repository
 
 - **[`disciplines/`](disciplines/)** — Each discipline documented in depth, with examples and anti-patterns
