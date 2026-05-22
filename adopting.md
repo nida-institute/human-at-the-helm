@@ -46,11 +46,12 @@ Copy the [`templates/ai-context/`](templates/ai-context/) directory into your pr
 
 ### 3. Skills
 
-Copy the skills you want to use into your project's `.claude/skills/` directory, or install them globally in `~/.claude/skills/`. The three core skills are:
+Copy the skills you want to use into your project's `.claude/skills/` directory, or install them globally in `~/.claude/skills/`. The four core skills are:
 
 - [`skills/load-context/`](skills/load-context/) — Orient the AI at the start of every session
 - [`skills/authorize/`](skills/authorize/) — Declare scope before touching any file
 - [`skills/commit-ready/`](skills/commit-ready/) — Gate every commit against the definition of done
+- [`skills/stand-down/`](skills/stand-down/) — Reassert human authority when the AI has been drifting
 
 ### 4. The Habit
 
