@@ -74,64 +74,101 @@ Store the token somewhere secure (a password manager, not a dotfile).
 
 ## Configuring Claude Code to Use the AI Account
 
-Claude Code uses the `gh` CLI for GitHub operations. The `gh` CLI respects the
-`GH_TOKEN` environment variable — setting it causes `gh` to authenticate as the
-token's owner regardless of your local `gh auth` session.
+Claude Code runs `gh` and `git` inside shells it spawns for its own tool use. The
+`gh` CLI authenticates as whoever owns the `GH_TOKEN` environment variable, so the job
+is to put the bot account's token into the environment of *Claude Code's* shells — and
+only those, so your own terminal keeps acting as you.
 
-Add this to your shell profile (`.zshrc`, `.bashrc`, or equivalent):
+### The workable method: `settings.json` `env`
 
-```bash
-export GH_TOKEN=ghp_your_ai_account_token_here
+Claude Code injects the `env` block from its settings file into every shell it runs
+Bash commands in. Put the bot's token and git identity there:
+
+```json
+{
+  "env": {
+    "GH_TOKEN": "github_pat_your_bot_token",
+    "GIT_AUTHOR_NAME": "Your Name (AI)",
+    "GIT_AUTHOR_EMAIL": "yourname+ai@gmail.com",
+    "GIT_COMMITTER_NAME": "Your Name (AI)",
+    "GIT_COMMITTER_EMAIL": "yourname+ai@gmail.com"
+  }
+}
 ```
 
-Verify it is working:
+This does two jobs at once: `gh` acts as the bot for API actions (issues, PRs), and
+commits are authored by the bot identity. (`GH_TOKEN` alone would not change the Git
+author — the `GIT_*` variables do that.)
+
+**Which settings file — this matters:**
+
+- **`~/.claude/settings.json`** — applies to all your projects; it lives in your home
+  directory, so it is never committed to any repository. *Recommended for a single-user
+  machine.*
+- **`.claude/settings.local.json`** — inside a specific repository, gitignored by
+  default. Use this when you want the bot active only in that project.
+- **Do not** use `.claude/settings.json` (the committed, shared project file) — it
+  works, but it would commit your token into the repository.
+- **Do not** use `~/.claude/settings.local.json` (user-level local) — as of July 2026 a
+  bug ([anthropics/claude-code#35703](https://github.com/anthropics/claude-code/issues/35703))
+  means environment variables set there are not injected into the Bash tool on macOS.
+  Use `~/.claude/settings.json` instead.
+
+**Secure the file.** The token sits in plain text, so keep the blast radius small:
 
 ```bash
-gh auth status
+chmod 600 ~/.claude/settings.json
 ```
 
-The output should show the AI account name, not your personal account. If it still
-shows your account, the environment variable may not be loaded — open a new shell
-and check again.
+Scope the Personal Access Token to only the repositories the bot works in, and give it
+an expiration date.
 
-**Note:** This sets the AI account as the default for all `gh` commands in that
-shell session. If you need to perform GitHub actions as yourself (approving a PR,
-merging, interacting with external repos), use a different shell session or temporarily
-unset `GH_TOKEN`.
-
-### Per-project configuration
-
-If you want the AI account active only in specific directories, use
-[direnv](https://direnv.net/) to set `GH_TOKEN` in a `.envrc` file at the project
-root:
+**Verify.** Inside a Claude Code session (so the setting is in effect), have it run:
 
 ```bash
-# .envrc
-export GH_TOKEN=ghp_your_ai_account_token_here
+gh auth status   # should show the BOT account, not yours
 ```
 
-Run `direnv allow` once in that directory. The variable will be set automatically
-when you enter the directory and unset when you leave.
+Your own terminal — where `GH_TOKEN` is not set — continues to use your personal `gh`
+login. There is nothing to switch and nothing to unset.
 
-### Commit authorship
+> **Literal values only.** Claude Code's settings `env` values are literal strings; they
+> do not expand `${OTHER_VAR}`. The token string itself goes in the file (in one of the
+> uncommitted locations above), not a reference to a shell variable.
 
-`GH_TOKEN` controls which account `gh` uses — it does not change the Git author on
-commits. To have commits attributed to the AI account, configure the AI's git
-identity in the same environment:
+### Fallback: the shell environment
+
+If you cannot use the settings file, export the token in the shell *before* launching
+Claude Code:
 
 ```bash
-export GIT_AUTHOR_NAME="Your Name (AI)"
-export GIT_AUTHOR_EMAIL="yourname+ai@gmail.com"
-export GIT_COMMITTER_NAME="Your Name (AI)"
-export GIT_COMMITTER_EMAIL="yourname+ai@gmail.com"
+export GH_TOKEN="github_pat_your_bot_token"
+claude
 ```
 
-Or set this in the repository's `.git/config`:
+This works, but it makes every `gh` command in *that shell* — including ones you run
+yourself — act as the bot. The `settings.json` method above is preferred because it
+scopes the token to Claude Code's own shells.
 
-```bash
-git config user.name "Your Name (AI)"
-git config user.email "yourname+ai@gmail.com"
-```
+---
+
+## The Same Principle for Other Terminal Agents
+
+Any AI agent that runs `gh` / `git` in a shell can be pointed at the bot account the
+same way: put `GH_TOKEN` (and the git identity) where that tool reads its environment.
+Only the location differs.
+
+**As of 2026-07-29** — these tools change quickly, so verify against each vendor's
+current documentation before relying on this:
+
+| Tool | Config location | Where `GH_TOKEN` goes | Scoped to the agent's shells only? |
+|---|---|---|---|
+| Claude Code | `~/.claude/settings.json` | `env` block in that file | Yes |
+| OpenAI Codex CLI | `~/.codex/config.toml` | the shell you launch `codex` from | No — shell-wide |
+| Google Gemini CLI | `~/.gemini/settings.json` | a `.gemini/.env` file | Yes (gemini-specific) |
+
+IDE-embedded assistants are the exception — they act as your authenticated GitHub user
+with no separate-account mechanism (see below).
 
 ---
 
