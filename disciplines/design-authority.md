@@ -59,6 +59,20 @@ These are valid. The following are not:
 If the AI cannot name a valid design authority, it should stop and ask — not proceed
 on the assumption that its own artifacts are authoritative.
 
+Unreviewed decisions do not stay small. They accumulate silently into structural
+problems that take sessions to undo.
+
+---
+
+## The Order of Work
+
+Agree on requirements → agree on approach → write tests → implement.
+
+Never skip or reorder these steps. This applies to bug fixes, workarounds, validator
+changes and prompt tweaks — not only to new features. The small change is where the
+order is skipped, and the small change is where an unreviewed decision is cheapest to
+make and most expensive to find later.
+
 ---
 
 ## What the AI Should Do With Its Own Comments

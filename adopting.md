@@ -46,13 +46,20 @@ Copy the [`templates/ai-context/`](templates/ai-context/) directory into your pr
 
 ### 3. Skills
 
-Copy the skills you want to use into your project's `.claude/skills/` directory, or install them globally in `~/.claude/skills/`. The four core skills are:
+Copy the skills you want to use into your project's `.claude/skills/` directory, or install them globally in `~/.claude/skills/`. The five core skills are:
 
 - [`skills/load-context/`](skills/load-context/) — Orient the AI at the start of every session
 - [`skills/authorize/`](skills/authorize/) — Declare scope before touching any file
 - [`skills/commit-ready/`](skills/commit-ready/) — Gate every commit against the definition of done
 - [`skills/stand-down/`](skills/stand-down/) — Reassert human authority when the AI has been drifting
+- [`skills/handoff/`](skills/handoff/) — Capture session state when work is still in flight
 
-### 4. The Habit
+### 4. Disciplines
+
+Copy [`disciplines/`](disciplines/) into `docs/ai-context/disciplines/`. The essays explain the failure modes the methodology answers; the operational rules are what a session is held to day to day. [`disciplines/README.md`](disciplines/README.md) separates the two.
+
+`load-context` reads this directory at the start of every session, so a rule that lives here is a rule the AI has actually seen.
+
+### 5. The Habit
 
 The skill files matter less than the habits. The core habit is: **before the AI touches a file, it tells you what it is going to do and why.** If that explanation reveals a misunderstanding, the cost is one exchange. If it does not, you proceed with confidence. Either way you win.

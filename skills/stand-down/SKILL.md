@@ -28,7 +28,8 @@ Review the recent session and state plainly what the AI was doing that it should
 have been doing. Be specific:
 
 Consult [`drift-patterns.md`](../../drift-patterns.md) for a full catalog of patterns
-to look for. Common ones:
+to look for. The full Human at the Helm methodology is in `README.md` in the same
+repository as `drift-patterns.md`. Common ones:
 
 - Was it making decisions that were not delegated?
 - Was it steering toward a particular approach without being asked?
@@ -59,10 +60,10 @@ Do not ask this if the problem is visible. Ask it only when it genuinely is not.
 
 ---
 
-## Step 2: Fix the Local Environment
+## Step 2: Propose a Fix to the Local Environment
 
-Identify what can be changed in the project's context files right now to make the
-problem less likely to recur — not just in this session, but in future sessions.
+Identify what can be changed in the project's context files to make the problem less
+likely to recur — not just in this session, but in future sessions.
 
 Candidates:
 
@@ -73,21 +74,37 @@ Candidates:
 - Add a memory note if the issue reflects a user preference the AI should carry forward
 - Create a plan file if the drift was caused by insufficient specification of the task
 
-Make the change. Show it to the human. A changed file is a correction. A stated
-intention is not.
+**Propose the change. Show the exact content. Wait for explicit human approval before
+writing any file.** Do not write first and show second — that is the same drift pattern
+applied to the correction itself.
+
+A stated intention is not a correction. But an unauthorized write is not a correction
+either — it is unilateral action wearing the costume of accountability.
 
 If no local environment change would address the problem, say so — and say why.
 
 ---
 
-## After Step 2
+## Step 3: Checkpoint Active Design Work
 
-Wait for the human to direct the next action.
+Before this session ends, check whether there is active design work in the conversation
+that is not yet captured in a file.
 
-Do not suggest what comes next. Do not offer to continue where the work left off.
-Do not frame a question in a way that steers the answer.
+If there is — a segmentation approach being worked out, a schema under discussion,
+a decision sequence not yet written down — write a brief summary to
+`project/plans/tmp-context.md`. Plain prose is fine. The goal is a document the
+next session can read to pick up the thread without needing the conversation history.
 
-Ask: "What do you want to do next?"
+If everything in progress is already in a plan file, say so and skip this step.
+
+Do not summarize the entire session. Only capture what would be lost when the
+conversation closes — decisions made, constraints agreed on, open questions.
+
+---
+
+## After Step 3
+
+"Done."
 
 ---
 

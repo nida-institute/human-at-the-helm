@@ -137,6 +137,8 @@ To adopt this methodology on a project:
 1. Copy [`templates/CLAUDE.md`](templates/CLAUDE.md) to your repository root and fill it in — this is the AI's constitution for your project
 2. Copy [`templates/ai-context/`](templates/ai-context/) to `docs/ai-context/` in your project and fill in the four files
 3. Copy the [`skills/`](skills/) directories to `.claude/skills/` in your project (or `~/.claude/skills/` to make them available globally)
+4. Copy [`disciplines/`](disciplines/) to `docs/ai-context/disciplines/` in your project — `/load-context` reads it at the start of every session
+5. Copy [`drift-patterns.md`](drift-patterns.md) to `docs/ai-context/` alongside it
 
 See [`adopting.md`](adopting.md) for a fuller walkthrough, including how to introduce the methodology to a team.
 
@@ -144,8 +146,8 @@ See [`adopting.md`](adopting.md) for a fuller walkthrough, including how to intr
 
 ## What Is in This Repository
 
-- **[`disciplines/`](disciplines/)** — Each discipline documented in depth, with examples and anti-patterns
-- **[`skills/`](skills/)** — Skill files that operationalize the disciplines: `/load-context` (orient the AI at session start), `/authorize` (declare scope before touching files), `/commit-ready` (gate before merging), `/stand-down` (reassert human authority when the AI has been drifting). The skill files in this repository are implemented for Claude Code; the methodology applies to any AI coding assistant.
+- **[`disciplines/`](disciplines/)** — Each discipline documented in depth, with examples and anti-patterns, alongside the operational rules a session is held to day to day: shell command discipline, how to surface a decision so the human can answer it, what an AI may do to a GitHub account, and how audit and plan files are tracked. [`disciplines/README.md`](disciplines/README.md) separates the essays from the rules.
+- **[`skills/`](skills/)** — Skill files that operationalize the disciplines: `/load-context` (orient the AI at session start), `/authorize` (declare scope before touching files), `/commit-ready` (gate before merging), `/stand-down` (reassert human authority when the AI has been drifting), `/handoff` (capture session state when work is still in flight). The skill files in this repository are implemented for Claude Code; the methodology applies to any AI coding assistant.
 - **[`templates/`](templates/)** — Starter `docs/ai-context/` structure any project can adopt and fill in
 - **[`ai-accounts.md`](ai-accounts.md)** — How to create a dedicated GitHub account for your AI and configure it so the AI's actions are attributable to an AI identity, not to you
 - **[`adopting.md`](adopting.md)** — How to introduce this methodology to a team
