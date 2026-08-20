@@ -132,13 +132,40 @@ This repository provides the skills, templates, and documentation for adopting H
 
 ## Getting Started
 
-To adopt this methodology on a project:
+Everything installed is markdown. [`manifest.yaml`](manifest.yaml) declares what goes where, and which files are ours to replace on an update versus yours the moment they exist. It is the whole specification — read it before installing, whichever path you take.
+
+### With Claude Code
+
+```bash
+git clone https://github.com/nida-institute/human-at-the-helm
+cd human-at-the-helm
+claude
+> /install ~/code/my-project
+```
+
+The install skill lives in this repository's own `.claude/skills/`, so cloning and starting Claude Code here makes `/install` available immediately — the installer never has to be installed. It declares every file it will write and every file it will leave alone, then waits for your approval. That is [`/authorize`](skills/authorize/), applied to its own installation: you meet the discipline before reading a word about it.
+
+### With any other agent that can write files
+
+Codex, Cursor, Copilot in agent mode, Gemini CLI, Windsurf — nothing in the manifest names a tool. Clone the repository and give your assistant one instruction:
+
+> Read `manifest.yaml` and apply it to this repository.
+
+A browser-only chat client cannot do this. It has no access to your filesystem, and content it prints for you to paste is a generated imitation of a file rather than the file. Use the path below instead.
+
+Note that `.claude/skills/` is where Claude Code looks for skills. Other tools read other locations — `.cursor/rules`, `.github/copilot-instructions.md`, `AGENTS.md` — so the disciplines and templates land correctly for them while the skills need placing wherever your tool expects.
+
+### By hand
+
+No AI required, and not second-class — the manifest is a set of instructions a person can follow with a file manager:
 
 1. Copy [`templates/CLAUDE.md`](templates/CLAUDE.md) to your repository root and fill it in — this is the AI's constitution for your project
 2. Copy [`templates/ai-context/`](templates/ai-context/) to `docs/ai-context/` in your project and fill in the four files
 3. Copy the [`skills/`](skills/) directories to `.claude/skills/` in your project (or `~/.claude/skills/` to make them available globally)
 4. Copy [`disciplines/`](disciplines/) to `docs/ai-context/disciplines/` in your project — `/load-context` reads it at the start of every session
 5. Copy [`drift-patterns.md`](drift-patterns.md) to `docs/ai-context/` alongside it
+
+Getting step 3 wrong fails **silently**: a `SKILL.md` one directory too high produces no error and no slash command. Run [`/hath-check`](skills/hath-check/) afterwards — it names a misplaced file, a missing one, and (given a path to this clone) one that has gone stale.
 
 See [`adopting.md`](adopting.md) for a fuller walkthrough, including how to introduce the methodology to a team.
 

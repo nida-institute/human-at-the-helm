@@ -1,0 +1,78 @@
+# What Human at the Helm installs, and where.
+#
+# THIS FILE IS THE INSTALLER. Claude Code is only the runtime.
+#
+# The objection to "let an AI install it" is that this is a methodology about not letting an
+# AI perform unreviewed writes. So the AI is given nothing to decide: every path is declared
+# here, and `/install` copies what this file says and reports what it did. If a copy is not
+# described by an entry below, it is a bug in the installer, not a judgement call.
+#
+# Read this file before running /install. It is the whole specification.
+#
+# ---------------------------------------------------------------------------
+# Fields
+#
+#   source     path in THIS repository. `*` globs; groups expand from what the repository
+#              actually contains, so adding a skill or a discipline needs no edit here.
+#   target     path in the destination repository. `{name}` is the matched file or
+#              directory name.
+#   policy     create-or-replace  ours; overwritten on re-install so an update is a re-run
+#              create-only        yours once created; never touched again
+#
+# `create-only` is where the no-clobber guarantee lives. It is data rather than a promise in
+# a document, which is the only reason "copy the files by hand" was safe to give up.
+#
+# Nothing outside the destination repository is ever written, and nothing in this repository
+# is modified by an install.
+# ---------------------------------------------------------------------------
+
+version: 1
+
+groups:
+  # Skills are copied whole, not just SKILL.md — a skill may carry references beside it.
+  # `.claude/skills/<name>/SKILL.md` is the path Claude Code actually reads; getting it wrong
+  # fails silently, because a misplaced skill is simply a slash command that does not exist.
+  # That silence is why /hath-check exists.
+  - id: skills
+    label: Skills
+    source: "skills/*"
+    requires: SKILL.md
+    target: ".claude/skills/{name}"
+    policy: create-or-replace
+
+  # Both genres land in one directory: the essays that explain the failure modes, and the
+  # operational rules a session is held to. disciplines/README.md is the index that separates
+  # them, and it is what tells /load-context which files to read each session — the essays are
+  # read once by a person, not on every start. The index ships with the files, so there is no
+  # second list to drift.
+  - id: disciplines
+    label: Disciplines
+    source: "disciplines/*.md"
+    target: "docs/ai-context/disciplines/{name}"
+    policy: create-or-replace
+
+  # The four context documents a project fills in for itself. create-only: after the first
+  # install they are the project's, and an update must never overwrite what someone wrote.
+  - id: ai-context-templates
+    label: AI context templates
+    source: "templates/ai-context/*.md"
+    target: "docs/ai-context/{name}"
+    policy: create-only
+
+files:
+  - source: drift-patterns.md
+    target: docs/ai-context/drift-patterns.md
+    policy: create-or-replace
+
+  # The install describes itself. /hath-check ships to the destination and cannot see this
+  # repository, so without a copy of the manifest beside the files it would need its own
+  # hardcoded list of what should be present — and a second list is how three disciplines went
+  # unshipped for months in the sibling project. The checker reads what the installer declared.
+  - source: manifest.yaml
+    target: docs/ai-context/hath-manifest.yaml
+    policy: create-or-replace
+
+  # The AI's constitution for the project. Belongs to the human from the moment it exists.
+  - source: templates/CLAUDE.md
+    target: CLAUDE.md
+    policy: create-only
