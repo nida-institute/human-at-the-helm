@@ -2,16 +2,11 @@
 name: commit-ready
 description: |
   **WORKFLOW SKILL** — Gate every commit/merge against this project's full definition of done:
-  design or audit doc posted to a GH issue, TDD tests written and passing, full pytest suite
-  clean, the GUI's TypeScript suite clean when the change touches gui/frontend, CHANGELOG
-  updated, commit message properly formatted with issue refs and version bump,
-  GitHub Actions passing after push, and branch merged + cleaned up.
+  design or audit doc posted to a GH issue, TDD tests written and passing, every test suite in
+  the repository clean, CHANGELOG updated, commit message properly formatted with issue refs
+  and version bump, GitHub Actions passing after push, and branch merged + cleaned up.
   USE FOR: before committing; before merging a branch; before closing an issue.
   DO NOT USE FOR: auditing code quality — use this project's audit skills for that.
-applyTo:
-  - "**/*.py"
-  - "**/*.yaml"
-  - "CHANGELOG.md"
 ---
 
 # Commit-Ready Skill
@@ -49,9 +44,10 @@ do not require a design doc. Each project records its own list in `docs/ai-conte
 
 - [ ] Tests were written *before* or *alongside* the implementation (not after)
 - [ ] There is a test that would have failed before this change and passes after
-- [ ] Tests live in `tests/test_*.py` and are discovered by `pytest.ini`
-- [ ] No test uses `logging.basicConfig()` or modifies file handlers
-  (breaks `caplog` fixture — see CLAUDE.md Logger section)
+- [ ] Tests live where this project's runner actually discovers them — a test the runner
+  never collects passes by not existing
+- [ ] No test reconfigures logging, global state, or the runner's own capture in a way that
+  changes how other tests behave
 - [ ] New tests have descriptive names (no `test_thing_1`, `test_thing_2`)
 
 For bug fixes:
@@ -67,42 +63,40 @@ For features:
 Run the full suite — not just the new tests:
 
 ```bash
-hatch run pytest
+hatch run pytest          # Python
+npm test -- --run         # TypeScript (vitest); jest is the widely deployed alternative
 ```
 
 - [ ] All tests pass (0 failures, 0 errors)
-- [ ] Skipped tests are pre-existing (check `git stash && hatch run pytest` on main if unsure)
+- [ ] Skipped tests are pre-existing (stash the change and re-run on the base branch if unsure)
 - [ ] Test count is at or above the previous baseline (no tests silently deleted)
+- [ ] Type checking is clean where the project has it (`npx tsc --noEmit`, `mypy`, …)
 
 Record the result — this line goes in the commit body:
 ```
 Test coverage: XXXX passed, YY skipped (Z new tests added)
 ```
 
-### The GUI's TypeScript suite
+### Every suite in the repository, not just the main one
 
-`hatch run pytest` does not run it. `gui/frontend/` is a separate TypeScript project with
-its own Vitest tests, and CI runs them on every push — so a change there can pass every
-check on this page and still turn the build red.
+A repository often holds more than one test suite — a web front end beside a backend, a
+plugin beside the host, a tools directory with its own runner. Each has its own command, and
+the one you habitually run does not run the others. CI runs them all, so a change to the
+second suite can pass every check you performed locally and still turn the build red.
 
-**If the change touches `gui/frontend/`, run what CI runs** (`.github/workflows/test.yml`):
+**Find out what CI runs, and run the same commands:**
 
 ```bash
-cd gui/frontend
-npm ci
-npm test -- --run
-npx tsc --noEmit
+cat .github/workflows/*.yml       # or the equivalent for this project's CI
 ```
 
-- [ ] Frontend tests pass
-- [ ] `npx tsc --noEmit` reports no type errors
+- [ ] Every suite the change touches has been run — named individually, not "the tests pass"
+- [ ] The local commands are identical to CI's
 
-Deliberately conditional: a change that touches no TypeScript does not need Node installed
-to be committable. Equally, a change that *does* touch it is not done because Python is
-green — that was the gap this closed (#206).
-
-Keep these commands identical to the workflow's. The local gate and CI describing the
-definition of done in two different ways is how they drifted apart in the first place.
+Deliberately conditional: a change touching only one language does not require the other's
+toolchain to be installed. Equally, a change that *does* touch the second suite is not done
+because the first one is green — a gate applied to all but one path reads as consistent,
+because the paths it does guard agree with each other.
 
 ---
 
@@ -110,13 +104,15 @@ definition of done in two different ways is how they drifted apart in the first 
 
 Do this before committing so the version bump is included in the same commit.
 
-**Version increment** — 4th component only, never propose minor/major bumps:
+**Version increment** — follow this project's scheme; never propose a larger bump than it
+uses without saying so:
 ```bash
-grep "^version" pyproject.toml        # current version
+grep "^version" pyproject.toml        # Python — current version
+grep '"version"' package.json         # TypeScript — current version
 grep "^## " CHANGELOG.md | head -5    # recent versions
 ```
 
-- [ ] `pyproject.toml` version incremented
+- [ ] Version incremented wherever this project declares it
 - [ ] `CHANGELOG.md` entry added at the top:
 
 ```markdown
