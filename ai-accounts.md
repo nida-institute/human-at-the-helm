@@ -102,9 +102,9 @@ author — the `GIT_*` variables do that.)
 
 **Which settings file — this matters:**
 
-- **`~/.claude/settings.json`** — applies to all your projects; it lives in your home
-  directory, so it is never committed to any repository. *Recommended for a single-user
-  machine.*
+- **`~/.claude/settings.json`** — applies to all your projects. *Recommended for a
+  single-user machine* — but see "If you version `~/.claude`" below before putting a
+  token in it.
 - **`.claude/settings.local.json`** — inside a specific repository, gitignored by
   default. Use this when you want the bot active only in that project.
 - **Do not** use `.claude/settings.json` (the committed, shared project file) — it
@@ -114,10 +114,50 @@ author — the `GIT_*` variables do that.)
   means environment variables set there are not injected into the Bash tool on macOS.
   Use `~/.claude/settings.json` instead.
 
-**Secure the file.** The token sits in plain text, so keep the blast radius small:
+### If you version `~/.claude` — put the token somewhere else
+
+`~/.claude` is where an AI session can grant itself permissions and write memories, so
+putting it under version control is worth doing: it turns an unreviewed change into a diff.
+The moment you do, though, **`settings.json` is a file in a repository**, and a token in it
+is a token you will have to rotate.
+
+Keep the *path* in settings and the *token* outside it. `gh` stores credentials in whatever
+directory `GH_CONFIG_DIR` names, so give the bot its own:
 
 ```bash
-chmod 600 ~/.claude/settings.json
+mkdir -p ~/.config/gh-agent
+GH_CONFIG_DIR=~/.config/gh-agent gh auth login    # log in as the BOT, once
+```
+
+```json
+{
+  "env": {
+    "GH_CONFIG_DIR": "/absolute/path/to/.config/gh-agent",
+    "GIT_AUTHOR_NAME": "Your Name (AI)",
+    "GIT_AUTHOR_EMAIL": "yourname+ai@gmail.com",
+    "GIT_COMMITTER_NAME": "Your Name (AI)",
+    "GIT_COMMITTER_EMAIL": "yourname+ai@gmail.com"
+  }
+}
+```
+
+A path is not a secret, and the `GIT_*` variables are not secrets either — those belong in
+settings whether you version it or not. Only the credential moves.
+
+Two things worth adding once the directory exists: keep it out of any versioned tree, and
+deny the AI read access to the credential file itself, so a session can *use* the token
+without being able to print it:
+
+```json
+"permissions": { "deny": ["Read(//absolute/path/to/.config/gh-agent/**)"] }
+```
+
+**Secure whichever file holds the token.** It sits in plain text, so keep the blast radius
+small:
+
+```bash
+chmod 600 ~/.claude/settings.json          # if the token is here
+chmod -R go-rwx ~/.config/gh-agent         # if it is here
 ```
 
 Scope the Personal Access Token to only the repositories the bot works in, and give it
