@@ -127,7 +127,7 @@ Next:
   1. Fill in docs/ai-context/{index,rules,overview,github-workflow}.md — they are templates
   2. Fill in CLAUDE.md
   3. Start a session and run /load-context
-  4. Run /hath-check to verify the install
+  4. Run /helm-check to verify the install
 ```
 
 ---
@@ -158,5 +158,5 @@ with a file manager. That path is documented in the README and is not second-cla
 
 ## Related Skills
 
-- `/hath-check` — verifies an install: names a misplaced skill, a missing file, a stale one
+- `/helm-check` — verifies an install: names a misplaced skill, a missing file, a stale one
 - `/authorize` — the discipline this skill is an instance of

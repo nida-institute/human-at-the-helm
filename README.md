@@ -165,7 +165,7 @@ No AI required, and not second-class — the manifest is a set of instructions a
 4. Copy [`disciplines/`](disciplines/) to `docs/ai-context/disciplines/` in your project — `/load-context` reads it at the start of every session
 5. Copy [`drift-patterns.md`](drift-patterns.md) to `docs/ai-context/` alongside it
 
-Getting step 3 wrong fails **silently**: a `SKILL.md` one directory too high produces no error and no slash command. Run [`/hath-check`](skills/hath-check/) afterwards — it names a misplaced file, a missing one, and (given a path to this clone) one that has gone stale.
+Getting step 3 wrong fails **silently**: a `SKILL.md` one directory too high produces no error and no slash command. Run [`/helm-check`](skills/helm-check/) afterwards — it names a misplaced file, a missing one, and (given a path to this clone) one that has gone stale.
 
 See [`adopting.md`](adopting.md) for a fuller walkthrough, including how to introduce the methodology to a team.
 

@@ -1,5 +1,5 @@
 ---
-name: hath-check
+name: helm-check
 description: |
   **WORKFLOW SKILL** — Verify that Human at the Helm is installed correctly in this
   repository: every declared file present, every skill where the tool actually reads it,
@@ -9,7 +9,7 @@ description: |
   DO NOT USE FOR: installing or repairing — this skill only reports. It never writes.
 ---
 
-# HATH Check Skill
+# Helm Check Skill
 
 ## Why This Exists
 
@@ -31,7 +31,7 @@ The install copies its own manifest in, so this check reads what the installer d
 than a list of its own:
 
 ```bash
-cat docs/ai-context/hath-manifest.yaml
+cat docs/ai-context/helm-manifest.yaml
 ```
 
 **If it is absent**, say so and stop with one question: either Human at the Helm was never
@@ -129,15 +129,15 @@ draw, not this skill's to announce.
 
 ```
 Human at the Helm — install check
-  Manifest:     docs/ai-context/hath-manifest.yaml (version 1)
+  Manifest:     docs/ai-context/helm-manifest.yaml (version 1)
   Mode:         target-only (no clone given — staleness not checked)
 
   Skills:       5 of 6 present at .claude/skills/<name>/SKILL.md
                 MISPLACED  .claude/skills/SKILL.md — should be
-                           .claude/skills/hath-check/SKILL.md (invisible where it is,
-                           so /hath-check does not exist as a command)
+                           .claude/skills/helm-check/SKILL.md (invisible where it is,
+                           so /helm-check does not exist as a command)
   Disciplines:  9 of 9 present at docs/ai-context/disciplines/
-  Root files:   drift-patterns.md present; hath-manifest.yaml present
+  Root files:   drift-patterns.md present; helm-manifest.yaml present
   Templates:    3 of 4 present — docs/ai-context/github-workflow.md absent
                 (create-only: absent may be deliberate)
 

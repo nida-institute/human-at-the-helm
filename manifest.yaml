@@ -32,7 +32,7 @@ groups:
   # Skills are copied whole, not just SKILL.md — a skill may carry references beside it.
   # `.claude/skills/<name>/SKILL.md` is the path Claude Code actually reads; getting it wrong
   # fails silently, because a misplaced skill is simply a slash command that does not exist.
-  # That silence is why /hath-check exists.
+  # That silence is why /helm-check exists.
   - id: skills
     label: Skills
     source: "skills/*"
@@ -64,12 +64,12 @@ files:
     target: docs/ai-context/drift-patterns.md
     policy: create-or-replace
 
-  # The install describes itself. /hath-check ships to the destination and cannot see this
+  # The install describes itself. /helm-check ships to the destination and cannot see this
   # repository, so without a copy of the manifest beside the files it would need its own
   # hardcoded list of what should be present — and a second list is how three disciplines went
   # unshipped for months in the sibling project. The checker reads what the installer declared.
   - source: manifest.yaml
-    target: docs/ai-context/hath-manifest.yaml
+    target: docs/ai-context/helm-manifest.yaml
     policy: create-or-replace
 
   # The AI's constitution for the project. Belongs to the human from the moment it exists.
