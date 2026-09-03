@@ -24,6 +24,8 @@ and meant to be consulted rather than read through.
   to the human
 - [`surface-decisions.md`](surface-decisions.md) — name a genuine decision and stop; how to ask so
   the human can actually answer
+- [`working-for-a-person.md`](working-for-a-person.md) — ask what the work is for and who it serves
+  before choosing an approach; spend the machine's resources rather than the human's
 - [`github-authority.md`](github-authority.md) — what an AI may do to a GitHub account without
   asking, and what is a hard stop every time
 - [`project-tracking.md`](project-tracking.md) — one rolling audit file and one rolling plan file
